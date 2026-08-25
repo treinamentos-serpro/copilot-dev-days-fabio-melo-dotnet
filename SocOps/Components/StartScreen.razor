@@ -1,24 +1,31 @@
-<div class="flex flex-col items-center justify-center min-h-full p-6 bg-gray-50">
-    <div class="text-center max-w-sm">
-        <h1 class="text-4xl font-bold text-gray-900 mb-2">Soc Ops</h1>
-        <p class="text-lg text-gray-600 mb-8">Social Bingo</p>
-
-        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
-            <h2 class="font-semibold text-gray-800 mb-3">How to play</h2>
-            <ul class="text-left text-gray-600 text-sm space-y-2">
-                <li>• Find people who match the questions</li>
-                <li>• Tap a square when you find a match</li>
-                <li>• Get 5 in a row to win!</li>
-            </ul>
+<main class="landing-shell">
+    <div class="landing-orbit orbit-one"></div>
+    <div class="landing-orbit orbit-two"></div>
+    <div class="landing-content">
+        <div class="brand-lockup reveal reveal-one">
+            <span class="brand-mark">SO</span>
+            <span class="brand-name">SOC OPS <small>/ SOCIAL BINGO</small></span>
         </div>
 
-        <button
-            @onclick="OnStart"
-            class="w-full bg-accent text-white font-semibold py-4 px-8 rounded-lg text-lg active:bg-accent-light transition-colors">
-            Start Game
+        <div class="landing-copy reveal reveal-two">
+            <p class="eyebrow">ENCONTROS, REIMAGINADOS</p>
+            <h1>Encontre<br /><span>seu par.</span></h1>
+            <p class="landing-description">Uma experiência de bingo social para quem transforma uma sala cheia em novas conexões.</p>
+        </div>
+
+        <div class="how-it-works reveal reveal-three">
+            <div class="step-item"><strong>01</strong><span>Encontre alguém<br />que combine.</span></div>
+            <div class="step-item"><strong>02</strong><span>Marque a casa<br />correspondente.</span></div>
+            <div class="step-item"><strong>03</strong><span>Complete uma linha<br />e faça história.</span></div>
+        </div>
+
+        <button @onclick="OnStart" class="launch-button reveal reveal-four">
+            <span>Iniciar experiência</span>
+            <span class="launch-arrow">&#8594;</span>
         </button>
     </div>
-</div>
+    <div class="landing-footer"><span>EDIÇÃO 01</span><span>PARA PESSOAS CURIOSAS</span></div>
+</main>
 
 @code {
     [Parameter]

@@ -1,38 +1,32 @@
 @using SocOps.Models
 
-<div class="flex flex-col min-h-full bg-gray-50">
-    <!-- Header -->
-    <header class="flex items-center justify-between p-3 bg-white border-b border-gray-200">
-        <button
-            @onclick="OnReset"
-            class="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100">
-            ← Back
-        </button>
-        <h1 class="font-bold text-gray-900">Soc Ops</h1>
-        <div class="w-16"></div>
+<main class="game-shell">
+    <header class="game-header">
+        <button @onclick="OnReset" class="back-button" aria-label="Voltar ao início"><span>&#8592;</span> Sair</button>
+        <div class="game-brand"><span class="brand-mark small-mark">SO</span><span>SOC OPS</span></div>
+        <span class="round-label">RODADA 01</span>
     </header>
 
-    <!-- Instructions -->
-    <p class="text-center text-gray-500 text-sm py-2 px-4">
-        Tap a square when you find someone who matches it.
-    </p>
+    <section class="game-intro">
+        <div><p class="eyebrow">MISSÃO ATIVA</p><h1>Crie uma conexão.</h1></div>
+        <p>Encontre alguém que corresponda<br class="desktop-break" /> a cada afirmação.</p>
+    </section>
 
-    <!-- Bingo indicator -->
     @if (HasBingo)
     {
-        <div class="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
-            🎉 BINGO! You got a line!
+        <div class="bingo-strip">
+            <span class="bingo-pulse"></span><strong>BINGO CONFIRMADO</strong><span>Você completou uma linha.</span>
         </div>
     }
 
-    <!-- Board -->
-    <div class="flex-1 flex items-center justify-center p-3">
+    <div class="board-stage">
         <BingoBoard
             Board="@Board"
             WinningSquareIds="@WinningSquareIds"
             OnSquareClick="@OnSquareClick" />
     </div>
-</div>
+    <footer class="game-footer"><span>5 EM LINHA</span><span>TOQUE PARA MARCAR</span><span>SO / 001</span></footer>
+</main>
 
 @code {
     [Parameter]
